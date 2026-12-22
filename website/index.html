@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konvi — конвертер відео H.265 → H.264</title>
+<meta name="description" content="Konvi перетворює відео з телефона (H.265/HEVC) у H.264, яке відкривається всюди. Офлайн, безкоштовно, Windows 7–11 і macOS.">
+<meta name="theme-color" content="#121214">
+<meta property="og:title" content="Konvi — конвертер відео H.265 → H.264">
+<meta property="og:description" content="Відео з телефона, яке відкривається всюди. Офлайн і безкоштовно.">
+<meta property="og:image" content="img/banner-uk.png">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/logo.png" type="image/png">
+<style>
+  :root{
+    --bg:#121214; --panel:#1a1a1d; --raised:#222226; --border:#2a2a2e; --border-hi:#3a3a40;
+    --fg:#ececee; --sub:#9a9aa1; --faint:#66666d; --accent:#c9a96e; --accent-hi:#d8bc88; --on-accent:#171512;
+    --r:12px; --max:1120px;
+    --font:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(18,18,20,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .bar{display:flex;align-items:center;gap:24px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px}
+  .brand img{width:28px;height:28px}
+  nav{display:flex;gap:24px;margin-left:auto}
+  nav a{color:var(--sub);text-decoration:none;font-size:14px;transition:color .15s}
+  nav a:hover{color:var(--fg)}
+  .lang{display:flex;border:1px solid var(--border-hi);border-radius:8px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--sub);font:600 12px var(--font);padding:6px 10px;cursor:pointer;transition:background .15s,color .15s}
+  .lang button[aria-pressed="true"]{background:var(--raised);color:var(--fg)}
+
+  /* hero */
+  .hero{padding:96px 24px 64px;text-align:center}
+  .hero .logo{width:96px;height:96px;margin:0 auto 24px}
+  h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;font-weight:700}
+  .lead{font-size:clamp(17px,2.2vw,20px);color:var(--sub);max-width:620px;margin:0 auto 40px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;transition:background .2s,transform .2s,border-color .2s}
+  .btn svg{width:20px;height:20px}
+  .btn-main{background:var(--accent);color:var(--on-accent)}
+  .btn-main:hover{background:var(--accent-hi);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--border-hi);color:var(--fg);height:56px}
+  .btn-ghost:hover{border-color:var(--sub)}
+  .meta{margin-top:16px;color:var(--faint);font-size:13px}
+  .shot{margin:64px auto 0;width:100%;max-width:960px;cursor:zoom-in;border-radius:14px;transition:transform .25s}
+  .shot:hover{transform:translateY(-2px)}
+
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--border)}
+  h2{font-size:clamp(28px,4vw,36px);letter-spacing:-.01em;margin:0 0 8px;font-weight:700}
+  .sub{color:var(--sub);margin:0 0 40px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:border-color .2s}
+  .card:hover{border-color:var(--border-hi)}
+  .card svg{width:28px;height:28px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+  .card h3{margin:0 0 8px;font-size:17px;font-weight:600}
+  .card p{margin:0;color:var(--sub);font-size:15px}
+
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .gallery figure{margin:0}
+  .gallery img{cursor:zoom-in;border-radius:12px;transition:transform .2s}
+  .gallery img:hover{transform:translateY(-2px)}
+  .gallery figcaption{color:var(--faint);font-size:13px;margin-top:8px;text-align:center}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .step{padding:24px;border-radius:var(--r);background:var(--panel);border:1px solid var(--border)}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-weight:600;font-size:14px;margin-bottom:16px}
+  .step h3{margin:0 0 8px;font-size:17px;font-weight:600}
+  .step p{margin:0;color:var(--sub);font-size:15px}
+
+  .faq{max-width:780px}
+  details{border-bottom:1px solid var(--border)}
+  summary{cursor:pointer;list-style:none;padding:20px 32px 20px 0;font-weight:600;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--sub);border-bottom:1.5px solid var(--sub);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details p{margin:0 0 20px;color:var(--sub)}
+  details a{color:var(--accent)}
+
+  .final{text-align:center}
+  footer{border-top:1px solid var(--border);padding:32px 0;color:var(--faint);font-size:14px}
+  footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer a{color:var(--sub);text-decoration:none}
+  footer a:hover{color:var(--fg)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(8,8,10,.92);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;cursor:zoom-out}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:min(1400px,100%);max-height:92vh;border-radius:12px;transform:scale(.97);transition:transform .2s}
+  .lb.on img{transform:none}
+
+  @media (max-width:860px){
+    nav{display:none}
+    .lang{margin-left:auto}
+    .grid,.steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .hero{padding:64px 24px 40px}
+    .grid,.steps,.gallery{grid-template-columns:1fr}
+    .btn{width:100%;justify-content:center}
+    section{padding:56px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="">Konvi</a>
+    <nav>
+      <a href="#why" data-i="nav.why">Чому Konvi</a>
+      <a href="#shots" data-i="nav.shots">Як виглядає</a>
+      <a href="#how" data-i="nav.how">Як користуватись</a>
+      <a href="#faq" data-i="nav.faq">Питання</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Мова / Language">
+      <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <img class="logo" src="img/logo.svg" alt="Konvi">
+    <h1>Konvi</h1>
+    <p class="lead" data-i="hero.lead">Перетворює відео з телефона (H.265) у формат H.264, який відкривається на будь-якому комп’ютері й телевізорі — без втрати якості.</p>
+    <div class="cta">
+      <a class="btn btn-main js-dl" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span data-i="hero.dl">Завантажити для Windows</span>
+      </a>
+      <a class="btn btn-ghost js-mac" href="#" data-i="hero.mac">Версія для macOS</a>
+    </div>
+    <p class="meta"><span data-i="hero.meta">Безкоштовно · Windows 7–11 і macOS 12+ · без реклами</span> · <span class="js-ver">v1.0.0</span></p>
+    <img class="shot zoom" src="img/ui-main-uk.png" data-uk="img/ui-main-uk.png" data-en="img/ui-main-en.png" alt="Вікно Konvi з чергою відео" data-ialt="shot.main">
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <h2 data-i="why.h">Чому Konvi</h2>
+      <p class="sub" data-i="why.sub">Зроблено для тих, хто просто хоче подивитися своє відео.</p>
+      <div class="grid">
+        <div class="card">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+          <h3 data-i="f1.h">Без втрати якості</h3>
+          <p data-i="f1.p">Аналізує кожне відео й сама підбирає якість — деталі зберігаються, а файл не роздувається.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M3 20h18"/></svg>
+          <h3 data-i="f2.h">Сотні файлів за раз</h3>
+          <p data-i="f2.p">Перетягніть цілу папку. Назви, порядок і дати зйомки залишаються як були.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <h3 data-i="f3.h">Повністю офлайн</h3>
+          <p data-i="f3.p">Відео нікуди не надсилаються. Ні реєстрації, ні реклами, ні водяних знаків.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+          <h3 data-i="f4.h">Видно, скільки чекати</h3>
+          <p data-i="f4.p">Час до кінця файлу й усієї черги. Можна поставити на паузу й додати ще відео.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1.5v2.5M15 1.5v2.5M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5"/></svg>
+          <h3 data-i="f5.h">Швидко на відеокарті</h3>
+          <p data-i="f5.p">Сама знаходить NVIDIA, Intel чи AMD і перевіряє результат. Немає — працює на процесорі.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <h3 data-i="f6.h">Навіть на Windows 7</h3>
+          <p data-i="f6.p">Працює на старих комп’ютерах і на новому Mac. Українська, English, polski.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <div class="wrap">
+      <h2 data-i="shots.h">Як виглядає</h2>
+      <p class="sub" data-i="shots.sub">Натисніть на зображення, щоб збільшити.</p>
+      <div class="gallery">
+        <figure>
+          <img class="zoom" src="img/ui-empty-uk.png" data-uk="img/ui-empty-uk.png" data-en="img/ui-empty-en.png" alt="Порожнє вікно: перетягніть відео сюди" data-ialt="shot.empty" loading="lazy">
+          <figcaption data-i="shots.c1">Перетягніть відео — і все</figcaption>
+        </figure>
+        <figure>
+          <img class="zoom" src="img/ui-main-uk.png" data-uk="img/ui-main-uk.png" data-en="img/ui-main-en.png" alt="Черга конвертації" data-ialt="shot.main" loading="lazy">
+          <figcaption data-i="shots.c2">Черга з прогресом і часом</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 data-i="how.h">Як користуватись</h2>
+      <p class="sub" data-i="how.sub">Три кроки, без налаштувань.</p>
+      <div class="steps">
+        <div class="step"><h3 data-i="s1.h">Встановіть</h3><p data-i="s1.p">Завантажте установник і запустіть. Права адміністратора не потрібні.</p></div>
+        <div class="step"><h3 data-i="s2.h">Перетягніть відео</h3><p data-i="s2.p">Киньте у вікно файли чи цілу папку з телефона.</p></div>
+        <div class="step"><h3 data-i="s3.h">Натисніть «Почати»</h3><p data-i="s3.p">Готові відео з’являться поруч з оригіналами або в обраній папці.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <h2 data-i="faq.h">Питання</h2>
+      <p class="sub"></p>
+      <details>
+        <summary data-i="q1">Чим H.265 (x265) відрізняється від H.264 (x264)?</summary>
+        <p data-i="a1">Це два стандарти стиснення відео. H.265 (HEVC) новіший і стискає приблизно вдвічі краще, тому телефони записують саме в ньому. H.264 (AVC) старший, але його розуміють майже всі пристрої й програми. x265 і x264 — назви безкоштовних кодерів для цих форматів; Konvi використовує x264 або кодер вашої відеокарти.</p>
+      </details>
+      <details>
+        <summary data-i="q2">Навіщо взагалі конвертувати?</summary>
+        <p data-i="a2">Старі ноутбуки, Windows 7, багато телевізорів, програвачів і редакторів не відкривають H.265: замість відео — чорний екран або помилка. Після конвертації файл відтворюється всюди. Файл стане дещо більшим — це ціна сумісності.</p>
+      </details>
+      <details>
+        <summary data-i="q3">Де взяти ffmpeg?</summary>
+        <p data-i="a3">Нічого не потрібно: ffmpeg уже вбудований у Konvi. Якщо збираєте програму з коду — Windows-збірку беруть на <a href="https://www.gyan.dev/ffmpeg/builds/" rel="noopener">gyan.dev</a>, macOS — на <a href="https://ffmpeg.martin-riedl.de" rel="noopener">martin-riedl.de</a>. Подробиці — у README на GitHub.</p>
+      </details>
+      <details>
+        <summary data-i="q4">Чи втрачається якість?</summary>
+        <p data-i="a4">Будь-яке перекодування теоретично втрачає трохи інформації, але Konvi підбирає якість так, щоб різниці не було видно. Для архіву можна вибрати «майже без втрат» у налаштуваннях.</p>
+      </details>
+      <details>
+        <summary data-i="q5">Це безпечно? Чому Windows попереджає?</summary>
+        <p data-i="a5">Konvi працює без інтернету, нічого не збирає й має відкритий код — його можна перевірити на GitHub. Попередження «Захист Windows» з’являється для програм без платного сертифіката: натисніть «Докладніше» → «Виконати однаково».</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2 data-i="final.h">Спробуйте — це безкоштовно</h2>
+      <p class="sub" data-i="final.sub">Один файл, кілька хвилин — і відео відкривається всюди.</p>
+      <div class="cta">
+        <a class="btn btn-main js-dl" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span data-i="hero.dl">Завантажити для Windows</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i="foot.dev">Розробник: Bohdan K</span>
+    <span><a class="js-gh" href="#">GitHub</a> · <span class="js-ver">v1.0.0</span> · <span data-i="foot.lic">Відкритий код, MIT</span></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Зображення"><img alt=""></div>
+
+<script>
+// ===== Налаштування: ваш репозиторій на GitHub (власник/назва) =====
+var REPO = 'kbohdan27/konvi';
+var VERSION = '1.0.0';
+
+var T = {
+  en: {
+    'nav.why':'Why Konvi','nav.shots':'Screenshots','nav.how':'How it works','nav.faq':'FAQ',
+    'hero.lead':'Converts phone videos (H.265) to H.264, which plays on any computer or TV — with no visible quality loss.',
+    'hero.dl':'Download for Windows','hero.mac':'macOS version','hero.meta':'Free · Windows 7–11 and macOS 12+ · no ads',
+    'why.h':'Why Konvi','why.sub':'Made for people who just want to watch their videos.',
+    'f1.h':'No visible quality loss','f1.p':'Analyzes each video and picks the quality itself: the detail stays, the file doesn’t balloon.',
+    'f2.h':'Hundreds of files at once','f2.p':'Drop a whole folder. Names, order and recording dates stay as they were.',
+    'f3.h':'Fully offline','f3.p':'Your videos never leave your computer. No sign-up, no ads, no watermarks.',
+    'f4.h':'See how long it takes','f4.p':'Time left for each file and the whole queue. Pause any time and add more videos.',
+    'f5.h':'Fast on your GPU','f5.p':'Finds NVIDIA, Intel or AMD graphics and checks the result. No GPU? It uses the processor.',
+    'f6.h':'Even on Windows 7','f6.p':'Runs on old PCs and on a new Mac. Ukrainian, English and Polish.',
+    'shots.h':'Screenshots','shots.sub':'Click an image to zoom in.','shots.c1':'Drop your videos, that’s it','shots.c2':'Queue with progress and time left',
+    'shot.main':'Konvi window with a video queue','shot.empty':'Empty window: drop videos here',
+    'how.h':'How it works','how.sub':'Three steps, no setup.',
+    's1.h':'Install','s1.p':'Download the installer and run it. No administrator rights needed.',
+    's2.h':'Drop your videos','s2.p':'Drag files or a whole folder from your phone onto the window.',
+    's3.h':'Click “Start”','s3.p':'Converted videos appear next to the originals or in a folder you choose.',
+    'faq.h':'FAQ',
+    'q1':'What’s the difference between H.265 (x265) and H.264 (x264)?',
+    'a1':'They are two video compression standards. H.265 (HEVC) is newer and compresses about twice as well, so phones record in it. H.264 (AVC) is older, but almost every device and app understands it. x265 and x264 are the free encoders for these formats; Konvi uses x264 or your graphics card’s encoder.',
+    'q2':'Why convert at all?',
+    'a2':'Older laptops, Windows 7 and many TVs, players and editors can’t open H.265: you get a black screen or an error. After conversion the file plays everywhere. It will be somewhat larger — that’s the price of compatibility.',
+    'q3':'Where do I get FFmpeg?',
+    'a3':'You don’t need to: FFmpeg is already built into Konvi. If you build the app from source, get the Windows build from <a href="https://www.gyan.dev/ffmpeg/builds/" rel="noopener">gyan.dev</a> and the macOS one from <a href="https://ffmpeg.martin-riedl.de" rel="noopener">martin-riedl.de</a>. Details are in the README on GitHub.',
+    'q4':'Do I lose quality?',
+    'a4':'Any re-encoding loses a little information in theory, but Konvi picks the quality so that you can’t see the difference. For archiving, choose “nearly lossless” in the settings.',
+    'q5':'Is it safe? Why does Windows show a warning?',
+    'a5':'Konvi works without the internet, collects nothing and is open source, so anyone can check it on GitHub. “Windows protected your PC” appears for apps without a paid certificate: click “More info” → “Run anyway”.',
+    'final.h':'Try it — it’s free','final.sub':'One download, a few minutes, and your videos play everywhere.',
+    'foot.dev':'Developer: Bohdan K','foot.lic':'Open source, MIT',
+    'title':'Konvi — H.265 → H.264 video converter'
+  }
+};
+
+var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+// запам'ятовуємо український текст зі сторінки
+T.uk = { title: document.title };
+$$('[data-i]').forEach(function (el) { T.uk[el.getAttribute('data-i')] = el.innerHTML; });
+$$('[data-ialt]').forEach(function (el) { T.uk[el.getAttribute('data-ialt')] = el.alt; });
+
+function setLang(l) {
+  if (!T[l]) l = 'uk';
+  document.documentElement.lang = l;
+  document.title = T[l].title;
+  $$('[data-i]').forEach(function (el) { var v = T[l][el.getAttribute('data-i')]; if (v != null) el.innerHTML = v; });
+  $$('[data-ialt]').forEach(function (el) { var v = T[l][el.getAttribute('data-ialt')]; if (v != null) el.alt = v; });
+  $$('img[data-' + l + ']').forEach(function (el) { el.src = el.getAttribute('data-' + l); });
+  $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+  try { localStorage.setItem('konvi-lang', l); } catch (e) {}
+}
+$$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+var saved = null; try { saved = localStorage.getItem('konvi-lang'); } catch (e) {}
+var nav = (navigator.language || 'uk').slice(0, 2).toLowerCase();
+setLang(saved || (nav === 'uk' || nav === 'ru' || nav === 'be' ? 'uk' : 'en'));
+
+// посилання на останній реліз
+var rel = 'https://github.com/' + REPO + '/releases/latest';
+$$('.js-dl, .js-mac').forEach(function (a) { a.href = rel; });
+$$('.js-gh').forEach(function (a) { a.href = 'https://github.com/' + REPO; });
+$$('.js-ver').forEach(function (s) { s.textContent = 'v' + VERSION; });
+// якщо GitHub доступний — ведемо одразу на файл установника і показуємо актуальну версію
+if (window.fetch) {
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j) return;
+    if (j.tag_name) $$('.js-ver').forEach(function (s) { s.textContent = 'v' + j.tag_name.replace(/^v/i, ''); });
+    (j.assets || []).forEach(function (a) {
+      if (/setup\.exe$/i.test(a.name)) $$('.js-dl').forEach(function (el) { el.href = a.browser_download_url; });
+      if (/mac\.zip$/i.test(a.name)) $$('.js-mac').forEach(function (el) { el.href = a.browser_download_url; });
+    });
+  }).catch(function () {});
+}
+
+// збільшення зображень
+var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+$$('.zoom').forEach(function (img) {
+  img.addEventListener('click', function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on'); });
+});
+lb.addEventListener('click', function () { lb.classList.remove('on'); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>

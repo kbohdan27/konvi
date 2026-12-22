@@ -1,0 +1,17 @@
+# FFmpeg binaries are too large for git (>100 MB) — they go into release assets
+windows/bin/ffmpeg.exe
+windows/bin/ffprobe.exe
+mac/ffmpeg-bin/ffmpeg
+mac/ffmpeg-bin/ffprobe
+mac/Konvi.app/
+
+# build output and local data
+dist/
+_archive/
+logs/
+settings.json
+windows/lang/default.txt
+*.tmp_*
+__pycache__/
+.DS_Store
+Thumbs.db
